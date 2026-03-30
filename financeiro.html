@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro - Gestor Pro ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .grid-cards .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .grid-cards .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .grid-cards .card span {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #fin-entrada { color: #4CAF50; }
+        #fin-saida { color: #f44336; }
+        #fin-saldo { color: #2196F3; }
+        #fin-pagar { color: #FF9800; }
+        #fin-receber { color: #9C27B0; }
+
+        .confirmado { color: green; font-weight: bold; }
+        .aguardando { color: orange; font-weight: bold; }
+        .negado { color: red; font-weight: bold; }
+        .inativo { opacity: 0.5; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>GESTOR PRO ERP</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="pdv.html">PDV</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="financeiro.html" class="active">Financeiro</a>
+                <a href="admin.html">Painel Admin</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-danger" style="width: 100%;" onclick="logout()">Sair</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Financeiro</h1>
+                <div class="topbar-user user-menu" onclick="toggleUserMenu()">
+                    <div class="avatar">U</div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-left: 10px;">
+                        <span id="nome-usuario" style="font-weight: bold; line-height: 1.2;">Usuário</span>
+                        <span id="nome-empresa" style="font-size: 0.8em; color: #666; line-height: 1.2;">Empresa</span>
+                    </div>
+                    <div id="user-dropdown" class="dropdown hidden">
+                        <p onclick="abrirConfig()">⚙️ Configurações</p>
+                        <hr>
+                        <p onclick="logout()">🚪 Sair</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="page-actions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="financeiroModule.openModal()">Novo Registro</button>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="card">
+                        <h3>Entradas</h3>
+                        <span id="fin-entrada">R$ 0.00</span>
+                    </div>
+                    <div class="card">
+                        <h3>Saídas</h3>
+                        <span id="fin-saida">R$ 0.00</span>
+                    </div>
+                    <div class="card">
+                        <h3>Saldo</h3>
+                        <span id="fin-saldo">R$ 0.00</span>
+                    </div>
+                    <div class="card">
+                        <h3>Contas a Pagar</h3>
+                        <span id="fin-pagar">R$ 0.00</span>
+                    </div>
+                    <div class="card">
+                        <h3>Contas a Receber</h3>
+                        <span id="fin-receber">R$ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipo</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeiroTableBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Novo Registro -->
+    <div class="modal-overlay" id="transacaoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Registro Financeiro</h2>
+                <button class="close-modal" onclick="financeiroModule.closeModal()">&times;</button>
+            </div>
+            <form id="transacaoForm">
+                <div class="form-grid">
+                    <select id="fin-tipo" class="form-control" required>
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                    <input type="text" id="fin-descricao" class="form-control" placeholder="Descrição" required>
+                    <input type="number" id="fin-valor" class="form-control" placeholder="Valor" step="0.01" required>
+                    <input type="date" id="fin-data" class="form-control" required>
+                    <select id="fin-status" class="form-control" required>
+                        <option value="aguardando">Aguardando</option>
+                        <option value="confirmado">Confirmado</option>
+                        <option value="negado">Negado</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Salvar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="modal-confirm" class="modal hidden">
+      <div class="modal-content">
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="ui.confirmarResposta(true)">Sim</button>
+          <button class="btn btn-secondary" onclick="ui.confirmarResposta(false)">Não</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/modules/financeiro.js"></script>
+</body>
+</html>

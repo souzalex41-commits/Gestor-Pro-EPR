@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Gestor Pro ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>GESTOR PRO ERP</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="pdv.html">PDV</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="financeiro.html">Financeiro</a>
+                <a href="admin.html">Painel Admin</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-danger" style="width: 100%;" onclick="logout()">Sair</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Clientes</h1>
+                <div class="topbar-user user-menu" onclick="toggleUserMenu()">
+                    <div class="avatar">U</div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-left: 10px;">
+                        <span id="nome-usuario" style="font-weight: bold; line-height: 1.2;">Usuário</span>
+                        <span id="nome-empresa" style="font-size: 0.8em; color: #666; line-height: 1.2;">Empresa</span>
+                    </div>
+                    <div id="user-dropdown" class="dropdown hidden">
+                        <p onclick="abrirConfig()">⚙️ Configurações</p>
+                        <hr>
+                        <p onclick="logout()">🚪 Sair</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="page-actions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; gap: 10px; flex: 1; min-width: 250px;">
+                        <input type="text" id="buscaCliente" class="form-control" placeholder="Buscar por nome, ID, CPF, telefone..." oninput="clientesModule.filtrar()">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="clientesModule.openModal()">Novo Cliente</button>
+                        <button class="btn" onclick="dataManager.exportToCSV('clientes')">Exportar CSV</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Telefone</th>
+                                <th>CPF</th>
+                                <th>Bairro</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientesTableBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Novo/Editar Cliente -->
+    <div class="modal-overlay" id="clienteModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Cliente</h2>
+                <button class="close-modal" onclick="clientesModule.closeModal()">&times;</button>
+            </div>
+            <form id="clienteForm">
+                <input type="hidden" id="clienteId">
+                <div class="form-grid">
+                    <input type="text" id="cliente-nome" class="form-control" placeholder="Nome completo" required>
+                    <input type="email" id="cliente-email" class="form-control" placeholder="Email (opcional)">
+                    <input type="text" id="cliente-telefone" class="form-control" placeholder="Telefone" required>
+                    <input type="text" id="cliente-cpf" class="form-control" placeholder="CPF (opcional)">
+                    <input type="text" id="cliente-endereco" class="form-control" placeholder="Endereço" required>
+                    <input type="text" id="cliente-numero" class="form-control" placeholder="Nº" required>
+                    <input type="text" id="cliente-bairro" class="form-control" placeholder="Bairro" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="modal-confirm" class="modal hidden">
+      <div class="modal-content">
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="ui.confirmarResposta(true)">Sim</button>
+          <button class="btn btn-secondary" onclick="ui.confirmarResposta(false)">Não</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/modules/clientes.js"></script>
+</body>
+</html>

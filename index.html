@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor Pro ERP</title>
+</head>
+<body>
+    <script src="js/router.js"></script>
+    <script>
+        window.onload = () => {
+            const user = localStorage.getItem("usuario_logado");
+
+            if(!user){
+                location.href = "login.html";
+                return;
+            }
+
+            router.navigate("dashboard.html");
+        };
+    </script>
+</body>
+</html>

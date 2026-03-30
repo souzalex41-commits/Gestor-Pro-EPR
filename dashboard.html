@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestor Pro ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>GESTOR PRO ERP</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="pdv.html">PDV</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="financeiro.html">Financeiro</a>
+                <a href="admin.html">Painel Admin</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-danger" style="width: 100%;" onclick="logout()">Sair</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="topbar-user user-menu" onclick="toggleUserMenu()">
+                    <div class="avatar">U</div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-left: 10px;">
+                        <span id="nome-usuario" style="font-weight: bold; line-height: 1.2;">Usuário</span>
+                        <span id="nome-empresa" style="font-size: 0.8em; color: #666; line-height: 1.2;">Empresa</span>
+                    </div>
+                    <div id="user-dropdown" class="dropdown hidden">
+                        <p onclick="abrirConfig()">⚙️ Configurações</p>
+                        <hr>
+                        <p onclick="logout()">🚪 Sair</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-title">Vendas Hoje</div>
+                        <div class="card-value" id="vendasHoje">R$ 0,00</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Vendas no Mês</div>
+                        <div class="card-value" id="vendasMes">R$ 0,00</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total de Clientes</div>
+                        <div class="card-value" id="totalClientes">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Pedidos no Mês</div>
+                        <div class="card-value" id="pedidosMes">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total de Produtos</div>
+                        <div class="card-value" id="dash-produtos">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Ticket Médio Mensal</div>
+                        <div class="card-value" id="dash-ticket">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                        <div class="card-title" style="margin: 0;">Receita por Mês</div>
+                        <div class="filtros-grafico" style="display: flex; gap: 10px; align-items: center;">
+                            <select id="filtro-mes" class="form-control" style="width: auto; padding: 0.4rem 0.5rem;"></select>
+                            <select id="filtro-ano" class="form-control" style="width: auto; padding: 0.4rem 0.5rem;"></select>
+                            <button class="btn btn-primary btn-sm" onclick="dashboardModule.aplicarFiltro()">Filtrar</button>
+                        </div>
+                    </div>
+                    <div class="vendas-chart-container" id="vendas-chart">
+                        <!-- Barras geradas via JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="modal-confirm" class="modal hidden">
+      <div class="modal-content">
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="ui.confirmarResposta(true)">Sim</button>
+          <button class="btn btn-secondary" onclick="ui.confirmarResposta(false)">Não</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+</body>
+</html>

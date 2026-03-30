@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV - GESTOR PRO ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>GESTOR PRO ERP</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="pdv.html" class="active">PDV</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="financeiro.html">Financeiro</a>
+                <a href="admin.html">Painel Admin</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="utils.logout()" class="btn btn-danger" style="width: 100%;">Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="router.toggleSidebar()">☰</button>
+                    <h1>Ponto de Venda (PDV)</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile" onclick="utils.toggleUserMenu(event)">
+                        <div class="topbar-user user-menu" onclick="toggleUserMenu()">
+                    <div class="avatar">U</div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-left: 10px;">
+                        <span id="nome-usuario" style="font-weight: bold; line-height: 1.2;">Usuário</span>
+                        <span id="nome-empresa" style="font-size: 0.8em; color: #666; line-height: 1.2;">Empresa</span>
+                    </div>
+                    <div id="user-dropdown" class="dropdown hidden">
+                        <p onclick="abrirConfig()">⚙️ Configurações</p>
+                        <hr>
+                        <p onclick="logout()">🚪 Sair</p>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="pdv-container">
+                    <!-- Lado Esquerdo: Produtos -->
+                    <div class="card pdv-produtos">
+                        <div class="card-title">Adicionar Produto</div>
+                        <div class="form-group">
+                            <label for="pdvCliente">Cliente (Opcional)</label>
+                            <select id="pdvCliente" class="form-control">
+                                <option value="">Consumidor Final</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdvProduto">Produto</label>
+                            <select id="pdvProduto" class="form-control">
+                                <option value="">Selecione um produto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdvQuantidade">Quantidade</label>
+                            <input type="number" id="pdvQuantidade" class="form-control" value="1" min="1">
+                        </div>
+                        <button class="btn btn-primary" onclick="pdvModule.adicionarAoCarrinho()" style="width: 100%;">Adicionar ao Carrinho</button>
+                    </div>
+
+                    <!-- Lado Direito: Carrinho -->
+                    <div class="card pdv-carrinho">
+                        <div class="card-title">Carrinho de Compras</div>
+                        <div class="table-container" style="min-height: 200px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Produto</th>
+                                        <th>Qtd</th>
+                                        <th>Preço</th>
+                                        <th>Subtotal</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="carrinhoBody">
+                                    <!-- Itens do carrinho -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pdv-total">
+                            <h3>Total: <span id="pdvTotalValor">R$ 0,00</span></h3>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                            <button class="btn btn-danger" onclick="pdvModule.cancelarVenda()" style="flex: 1; font-size: 1.1rem; padding: 1rem;">Cancelar</button>
+                            <button class="btn btn-success" onclick="pdvModule.finalizarVenda()" style="flex: 2; font-size: 1.1rem; padding: 1rem;">Finalizar Venda</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Comprovante -->
+    <div class="modal-overlay" id="modalComprovante">
+        <div class="modal-content" id="modalComprovanteContent" style="max-width: 400px;">
+            <!-- Conteúdo injetado via JS -->
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="modal-confirm" class="modal hidden">
+      <div class="modal-content">
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="ui.confirmarResposta(true)">Sim</button>
+          <button class="btn btn-secondary" onclick="ui.confirmarResposta(false)">Não</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/modules/pdv.js"></script>
+</body>
+</html>

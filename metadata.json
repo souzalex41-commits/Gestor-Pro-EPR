@@ -1,0 +1,5 @@
+{
+  "name": "GESTOR PRO ERP",
+  "description": "Sistema ERP web com páginas separadas, rodando 100% no navegador, com base preparada para futura integração com backend em nuvem.",
+  "requestFramePermissions": []
+}
